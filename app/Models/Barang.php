@@ -1,0 +1,25 @@
+<?php
+
+namespace App\Models;
+
+use App\Models\BarangMasuk;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class Barang extends Model
+{
+    use HasFactory;
+    protected $table = "barang";
+
+    protected $fillable = [
+        'nama',
+        'kode_barang',
+        'jumlah',
+        'satuan',
+    ];
+
+    public function barangMasuk()
+    {
+        return $this->hasMany(BarangMasuk::class);
+    }
+}
